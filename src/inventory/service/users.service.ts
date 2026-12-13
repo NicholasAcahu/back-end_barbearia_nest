@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Users } from './user.entity';
-import { UserDomain } from './user.domain';
+import { Users } from '../entity/user.entity';
+import { UserDomain } from '../auth.domain';
 
 @Injectable()
 export class UsersService {

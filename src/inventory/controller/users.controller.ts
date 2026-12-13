@@ -8,9 +8,9 @@ import {
   Delete,
   ParseIntPipe,
 } from '@nestjs/common';
-import { UsersService } from './users.service';
-import { UsersDTOS } from './users.dto';
-import { Users } from './user.entity';
+import { UsersService } from '../service/users.service';
+import { type UsersDTO } from '../dto/users.dto';
+import { Users } from '../entity/user.entity';
 
 @Controller('users')
 export class UsersController {
@@ -27,7 +27,7 @@ export class UsersController {
   }
 
   @Post()
-  async createUsers(@Body() userDTO: UsersDTOS) {
+  async createUsers(@Body() userDTO: UsersDTO) {
     console.log('DTO recebido:', userDTO);
     return await this.usersService.createUsers(userDTO);
   }
@@ -35,8 +35,8 @@ export class UsersController {
   @Put('edit/:id')
   async publishPost(
     @Param('id') id: string,
-    @Body() body: Partial<UsersDTOS>,
-  ): Promise<UsersDTOS> {
+    @Body() body: Partial<UsersDTO>,
+  ): Promise<UsersDTO> {
     return await this.usersService.updateUser(id, body);
   }
 

@@ -9,20 +9,23 @@ import {
 @Entity({ name: 'users' })
 export class Users {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ name: 'name', nullable: false })
-  name: string;
+  name!: string;
 
   @Column({ name: 'email', nullable: false, unique: true })
-  email: string;
+  email!: string;
 
   @Column({ name: 'password', nullable: false })
-  password: string;
+  password!: string;
+
+   @Column({ name: 'tell', nullable: false })
+  tell!: string;
 
   @CreateDateColumn({ name: 'createdAt' })
-  createdAt: string;
+  createdAt!: string;
 
   @UpdateDateColumn({ name: 'updatedAt' })
-  updatedAt: string;
+  updatedAt!: string;
 }
