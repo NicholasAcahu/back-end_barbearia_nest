@@ -9,4 +9,4 @@ import { Users } from './inventory/entity/user.entity';
   controllers: [UsersController],
   providers: [UsersService],
 })
-export class UsersModule {}
+export class AuthModule {}
