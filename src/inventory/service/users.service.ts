@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Users } from '../entity/user.entity';
-import { UsersDTO }  from '../dto/users.dto';
+import { CreateUserDTO, UpdateUserDTO, UsersDTO }  from '../dto/users.dto';
 
 @Injectable()
 export class UsersService {
@@ -19,23 +19,23 @@ export class UsersService {
   async findUserId(id: string): Promise<Users> {
     const user = await this.usersRepository.findOneBy({ id });
     if (!user) {
-      throw new NotFoundException(`User with ID ${id} not found`);
+      throw new NotFoundException(`Usuario com ID: ${id} Não existe`);
     }
     return user;
   }
 
-  async createUsers(user: UsersDTO): Promise<UsersDTO> {
+  async createUsers(user: CreateUserDTO): Promise<UsersDTO> {
     const createUsers = await this.usersRepository.save(user);
     return createUsers;
   }
 
-  async updateUser(id: string, data: Partial<UsersDTO>) {
-    const updateUser = await this.usersRepository.findOneBy({ id });
-    if (!updateUser) throw new Error('Usuário Não Encontrado');
+  async updateUser(id: string, data: UpdateUserDTO) {
+    const user = await this.usersRepository.findOneBy({ id });
+    if (!user) throw new Error('Usuário Não Encontrado');
 
-    Object.assign(updateUser, data); //Aqui faz a atualização
+    Object.assign(user, data); //Aqui faz a atualização
 
-    return await this.usersRepository.save(updateUser);
+    return await this.usersRepository.save(user);
   }
 
   async deleteUser(id: string): Promise<void> {
