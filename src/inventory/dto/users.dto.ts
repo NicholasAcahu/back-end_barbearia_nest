@@ -6,7 +6,11 @@ export const userSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(2, { message: "Nome deve ter pelo menos 2 caracteres" }),
   email: z.string().email({ message: "E-mail inválido" }),
-  password: z.string().min(8, { message: "Senha deve ter pelo menos 8 caracteres" }),
+  password: z.string().refine((val) => {
+    const regexSenhaForte = /^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\d)(?=.*[^\w\s]).{8,}$/u;
+
+    return regexSenhaForte.test(val)
+  }, {message: "A Senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, numeros e pelo menos 1 caractere especial"}),
   tell: z
     .string()
     .length(11, { message: "Telefone deve ter 11 dígitos" })
