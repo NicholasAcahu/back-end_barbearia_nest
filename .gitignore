@@ -12,6 +12,9 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
+#request http
+request.http
+
 # OS
 .DS_Store
 
