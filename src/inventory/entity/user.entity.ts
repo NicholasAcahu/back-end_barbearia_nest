@@ -20,7 +20,7 @@ export class Users {
   @Column({ name: 'password', nullable: false })
   password!: string;
 
-   @Column({ name: 'tell', nullable: false })
+  @Column({ name: 'tell', nullable: false })
   tell!: string;
 
   @CreateDateColumn({ name: 'createdAt' })
