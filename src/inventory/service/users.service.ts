@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Users } from '../entity/user.entity';
-import { UserDomain } from '../auth.domain';
+import { UsersDTO }  from '../dto/users.dto';
 
 @Injectable()
 export class UsersService {
@@ -24,12 +24,12 @@ export class UsersService {
     return user;
   }
 
-  async createUsers(user: UserDomain): Promise<UserDomain> {
+  async createUsers(user: UsersDTO): Promise<UsersDTO> {
     const createUsers = await this.usersRepository.save(user);
     return createUsers;
   }
 
-  async updateUser(id: string, data: Partial<UserDomain>) {
+  async updateUser(id: string, data: Partial<UsersDTO>) {
     const updateUser = await this.usersRepository.findOneBy({ id });
     if (!updateUser) throw new Error('Usuário Não Encontrado');
 

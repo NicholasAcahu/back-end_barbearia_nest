@@ -1,4 +1,5 @@
 import { isPhone } from "brazilian-values";
+import { createZodDto } from "nestjs-zod";
 import * as z from "zod"
 
 export const userSchema = z.object({
@@ -9,4 +10,4 @@ export const userSchema = z.object({
   tell: z.string().min(11).max(11).refine((val) => isPhone(val), { error: "Digite um número de celular válido"})
 });
 
-export type UsersDTO = z.infer<typeof userSchema>;
+export class UsersDTO extends createZodDto(userSchema){}

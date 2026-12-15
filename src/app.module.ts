@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UsersModule } from './auth.module';
+import { APP_PIPE } from '@nestjs/core';
+import { ZodValidationPipe } from 'nestjs-zod';
+import { AuthModule } from './auth.module';
 
 @Module({
   imports: [
@@ -17,9 +19,12 @@ import { UsersModule } from './auth.module';
       logging: false,
       entities: [__dirname + '/**/*.entity{.js,.ts}'],
     }),
-    UsersModule,
+    AuthModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [{
+    provide: APP_PIPE,
+    useClass: ZodValidationPipe
+  }],
 })
 export class AppModule {}
