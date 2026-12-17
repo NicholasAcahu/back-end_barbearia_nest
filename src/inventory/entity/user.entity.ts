@@ -2,14 +2,19 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Cliente } from './cliente.entity';
 
 @Entity({ name: 'users' })
 export class Users {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
+
+  @OneToMany(() => Cliente, (cliente) => cliente.user)
+  cliente!: Cliente[]
 
   @Column({ name: 'name', nullable: false })
   name!: string;
