@@ -6,12 +6,14 @@ export class Cliente {
     @PrimaryGeneratedColumn("uuid")
     id!: string;
 
+    @Column({type: "uuid"})
+    barbeiroId!: string;
+
     @ManyToOne(() => Users, (user) => user.cliente, {
         createForeignKeyConstraints: true
     })
-
-    @JoinColumn({name: "user_id"})
-    user!: Users;
+    @JoinColumn({name: "barbeiroId"})
+    barbeiro!: Users;
 
     @Column({ name: "nome", nullable: false})
     nome!: string;

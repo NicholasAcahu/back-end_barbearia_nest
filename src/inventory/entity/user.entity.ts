@@ -13,7 +13,7 @@ export class Users {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @OneToMany(() => Cliente, (cliente) => cliente.user)
+  @OneToMany(() => Cliente, (cliente) => cliente.barbeiro)
   cliente!: Cliente[]
 
   @Column({ name: 'name', nullable: false })

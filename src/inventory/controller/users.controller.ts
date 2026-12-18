@@ -6,7 +6,6 @@ import {
   Put,
   Param,
   Delete,
-  ParseIntPipe,
   NotFoundException,
 } from '@nestjs/common';
 import { UsersService } from '../service/users.service';
