@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Users } from '../entity/user.entity';
-import { CreateUserDTO, UpdateUserDTO, UsersDTO }  from '../dto/users.dto';
+import { CreateUserDTO, UpdateUserDTO, UsersDTO } from '../dto/users.dto';
 
 @Injectable()
 export class UsersService {

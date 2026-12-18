@@ -14,7 +14,7 @@ export class Users {
   id!: string;
 
   @OneToMany(() => Cliente, (cliente) => cliente.barbeiro)
-  cliente!: Cliente[]
+  cliente!: Cliente[];
 
   @Column({ name: 'name', nullable: false })
   name!: string;

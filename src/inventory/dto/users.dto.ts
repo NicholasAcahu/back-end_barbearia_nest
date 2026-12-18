@@ -1,27 +1,34 @@
-import { isPhone } from "brazilian-values";
-import { createZodDto } from "nestjs-zod";
-import * as z from "zod"
+import { isPhone } from 'brazilian-values';
+import { createZodDto } from 'nestjs-zod';
+import * as z from 'zod';
 
 export const userSchema = z.object({
   id: z.string().uuid(),
-  name: z.string().min(2, { message: "Nome deve ter pelo menos 2 caracteres" }),
-  email: z.string().email({ message: "E-mail inválido" }),
-  password: z.string().refine((val) => {
-    const regexSenhaForte = /^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\d)(?=.*[^\w\s]).{8,}$/u;
+  name: z.string().min(2, { message: 'Nome deve ter pelo menos 2 caracteres' }),
+  email: z.string().email({ message: 'E-mail inválido' }),
+  password: z.string().refine(
+    (val) => {
+      const regexSenhaForte =
+        /^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\d)(?=.*[^\w\s]).{8,}$/u;
 
-    return regexSenhaForte.test(val)
-  }, {message: "A Senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, numeros e pelo menos 1 caractere especial"}),
+      return regexSenhaForte.test(val);
+    },
+    {
+      message:
+        'A Senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, numeros e pelo menos 1 caractere especial',
+    },
+  ),
   tell: z
     .string()
-    .length(11, { message: "Telefone deve ter 11 dígitos" })
+    .length(11, { message: 'Telefone deve ter 11 dígitos' })
     .refine((val) => isPhone(val), {
-      message: "Digite um número de celular válido",
+      message: 'Digite um número de celular válido',
     }),
 });
 
 export const createUserSchema = userSchema.omit({ id: true });
 export const updateUserSchema = createUserSchema.partial();
 
-export class UsersDTO extends createZodDto(userSchema){};
+export class UsersDTO extends createZodDto(userSchema) {}
 export class CreateUserDTO extends createZodDto(createUserSchema) {}
 export class UpdateUserDTO extends createZodDto(updateUserSchema) {}

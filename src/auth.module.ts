@@ -12,4 +12,4 @@ import { ClienteService } from './inventory/service/cliente.service';
   controllers: [UsersController, ClienteController],
   providers: [UsersService, ClienteService],
 })
-export class AuthModule { }
+export class AuthModule {}

@@ -22,9 +22,11 @@ import { AuthModule } from './auth.module';
     AuthModule,
   ],
   controllers: [],
-  providers: [{
-    provide: APP_PIPE,
-    useClass: ZodValidationPipe
-  }],
+  providers: [
+    {
+      provide: APP_PIPE,
+      useClass: ZodValidationPipe,
+    },
+  ],
 })
 export class AppModule {}

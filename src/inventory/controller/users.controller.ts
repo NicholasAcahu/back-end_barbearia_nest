@@ -9,11 +9,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { UsersService } from '../service/users.service';
-import {
-  CreateUserDTO,
-  UpdateUserDTO,
-  UsersDTO,
-} from '../dto/users.dto';
+import { CreateUserDTO, UpdateUserDTO, UsersDTO } from '../dto/users.dto';
 import { Users } from '../entity/user.entity';
 
 @Controller('users')
