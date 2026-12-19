@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Exclude } from 'class-transformer';
 import { Cliente } from './cliente.entity';
 
 @Entity({ name: 'users' })
@@ -22,6 +23,7 @@ export class Users {
   @Column({ name: 'email', nullable: false, unique: true })
   email!: string;
 
+  @Exclude({toPlainOnly: true}) //Exclui o campo da senha nas requisições
   @Column({ name: 'password', nullable: false })
   password!: string;
 

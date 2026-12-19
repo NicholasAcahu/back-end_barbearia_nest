@@ -9,30 +9,34 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { UsersService } from '../service/users.service';
-import { CreateUserDTO, UpdateUserDTO, UsersDTO } from '../dto/users.dto';
-import { Users } from '../entity/user.entity';
+import {
+  CreateUserDTO,
+  UpdateUserDTO,
+  UserResponseDTO,
+} from '../dto/users.dto';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  async findAllUsers() {
-    const usuario = await this.usersService.findAllUsers();
+  async findAllUsers(): Promise<UserResponseDTO[]> {
+    const usuarios = await this.usersService.findAllUsers();
 
-    if (usuario.length == 0) throw new NotFoundException('Não há cadastros');
+    if (usuarios.length === 0) {
+      throw new NotFoundException('Não há cadastros');
+    }
 
-    return usuario;
+    return usuarios;
   }
 
   @Get('getUserId/:id')
-  async findUserId(@Param('id') id: string): Promise<Users> {
+  async findUserId(@Param('id') id: string): Promise<UserResponseDTO> {
     return await this.usersService.findUserId(id);
   }
 
   @Post()
-  async createUsers(@Body() userDTO: CreateUserDTO) {
-    console.log('DTO recebido:', userDTO);
+  async createUsers(@Body() userDTO: CreateUserDTO): Promise<UserResponseDTO> {
     return await this.usersService.createUsers(userDTO);
   }
 
@@ -40,7 +44,7 @@ export class UsersController {
   async editUser(
     @Param('id') id: string,
     @Body() body: UpdateUserDTO,
-  ): Promise<UsersDTO> {
+  ): Promise<UserResponseDTO> {
     return await this.usersService.updateUser(id, body);
   }
 

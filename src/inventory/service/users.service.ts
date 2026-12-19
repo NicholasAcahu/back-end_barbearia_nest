@@ -2,7 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Users } from '../entity/user.entity';
-import { CreateUserDTO, UpdateUserDTO, UsersDTO } from '../dto/users.dto';
+import {
+  CreateUserDTO,
+  UpdateUserDTO,
+  UserResponseDTO,
+  userResponseSchema,
+} from '../dto/users.dto';
 
 @Injectable()
 export class UsersService {
@@ -11,31 +16,41 @@ export class UsersService {
     private readonly usersRepository: Repository<Users>,
   ) {}
 
-  async findAllUsers(): Promise<Users[]> {
-    const users = await this.usersRepository.find();
-    return users;
+  private toResponse(user: Users): UserResponseDTO {
+    return userResponseSchema.parse({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      tell: user.tell,
+    });
   }
 
-  async findUserId(id: string): Promise<Users> {
+  async findAllUsers(): Promise<UserResponseDTO[]> {
+    const users = await this.usersRepository.find();
+    return users.map((user) => this.toResponse(user));
+  }
+
+  async findUserId(id: string): Promise<UserResponseDTO> {
     const user = await this.usersRepository.findOneBy({ id });
     if (!user) {
       throw new NotFoundException(`Usuario com ID: ${id} Não existe`);
     }
-    return user;
+    return this.toResponse(user);
   }
 
-  async createUsers(user: CreateUserDTO): Promise<UsersDTO> {
-    const createUsers = await this.usersRepository.save(user);
-    return createUsers;
+  async createUsers(user: CreateUserDTO): Promise<UserResponseDTO> {
+    const savedUser = await this.usersRepository.save(user);
+    return this.toResponse(savedUser);
   }
 
-  async updateUser(id: string, data: UpdateUserDTO) {
+  async updateUser(id: string, data: UpdateUserDTO): Promise<UserResponseDTO> {
     const user = await this.usersRepository.findOneBy({ id });
-    if (!user) throw new Error('Usuário Não Encontrado');
+    if (!user) throw new NotFoundException('Usuário Não Encontrado');
 
-    Object.assign(user, data); //Aqui faz a atualização
+    Object.assign(user, data);
 
-    return await this.usersRepository.save(user);
+    const updatedUser = await this.usersRepository.save(user);
+    return this.toResponse(updatedUser);
   }
 
   async deleteUser(id: string): Promise<void> {

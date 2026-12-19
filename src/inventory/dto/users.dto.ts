@@ -28,7 +28,9 @@ export const userSchema = z.object({
 
 export const createUserSchema = userSchema.omit({ id: true });
 export const updateUserSchema = createUserSchema.partial();
+export const userResponseSchema = userSchema.omit({ password: true });
 
+export class UserResponseDTO extends createZodDto(userResponseSchema) {}
 export class UsersDTO extends createZodDto(userSchema) {}
 export class CreateUserDTO extends createZodDto(createUserSchema) {}
 export class UpdateUserDTO extends createZodDto(updateUserSchema) {}
