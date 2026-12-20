@@ -8,12 +8,16 @@ import {
   UserResponseDTO,
   userResponseSchema,
 } from '../dto/users.dto';
+import { Cliente } from '../entity/cliente.entity';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(Users)
     private readonly usersRepository: Repository<Users>,
+
+    @InjectRepository(Cliente)
+    private readonly clienteRepository: Repository<Cliente>
   ) {}
 
   private toResponse(user: Users): UserResponseDTO {
@@ -38,6 +42,24 @@ export class UsersService {
     return this.toResponse(user);
   }
 
+   async findClientesByUserId(id: string): Promise<Cliente[]> {
+  const userExists = await this.usersRepository.exists({ where: { id } });
+  if (!userExists) {
+    throw new NotFoundException('Usuário não encontrado');
+  }
+
+  const clientes = await this.clienteRepository.find({
+    where: { barbeiroId: id },
+    order: { nome: 'ASC' },
+  });
+
+  if (clientes.length === 0) {
+    throw new NotFoundException('Não há clientes cadastrados nesse ID');
+  }
+
+  return clientes;
+}
+
   async createUsers(user: CreateUserDTO): Promise<UserResponseDTO> {
     const savedUser = await this.usersRepository.save(user);
     return this.toResponse(savedUser);
@@ -58,4 +80,6 @@ export class UsersService {
     if (!user) throw new NotFoundException('Usuário não encontrado');
     await this.usersRepository.delete(id);
   }
+
+ 
 }

@@ -5,6 +5,7 @@ import {
   Get,
   NotFoundException,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
 } from '@nestjs/common';
@@ -30,7 +31,7 @@ export class ClienteController {
   }
 
   @Get('getClienteId/:id')
-  async findClienteId(@Param('id') id: string): Promise<Cliente> {
+  async findClienteId(@Param('id', ParseUUIDPipe) id: string): Promise<Cliente> {
     return await this.clienteService.findClienteId(id);
   }
 
@@ -42,14 +43,14 @@ export class ClienteController {
 
   @Put('edit/:id')
   async updateCliente(
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateClienteDTO,
   ): Promise<ClienteDTO> {
     return await this.clienteService.updateCliente(id, body);
   }
 
   @Delete('delete/:id')
-  async deleteCliente(@Param('id') id: string): Promise<{ message: string }> {
+  async deleteCliente(@Param('id', ParseUUIDPipe) id: string): Promise<{ message: string }> {
     await this.clienteService.deleteCliente(id);
     return { message: `Usuario "${id}" deletado com sucesso ` };
   }

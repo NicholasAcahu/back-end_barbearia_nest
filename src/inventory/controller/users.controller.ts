@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   NotFoundException,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { UsersService } from '../service/users.service';
 import {
@@ -14,6 +15,8 @@ import {
   UpdateUserDTO,
   UserResponseDTO,
 } from '../dto/users.dto';
+import { ClienteDTO } from '../dto/cliente.dto';
+import { Cliente } from '../entity/cliente.entity';
 
 @Controller('users')
 export class UsersController {
@@ -31,7 +34,7 @@ export class UsersController {
   }
 
   @Get('getUserId/:id')
-  async findUserId(@Param('id') id: string): Promise<UserResponseDTO> {
+  async findUserId(@Param('id', ParseUUIDPipe) id: string): Promise<UserResponseDTO> {
     return await this.usersService.findUserId(id);
   }
 
@@ -42,15 +45,22 @@ export class UsersController {
 
   @Put('edit/:id')
   async editUser(
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateUserDTO,
   ): Promise<UserResponseDTO> {
     return await this.usersService.updateUser(id, body);
   }
 
   @Delete('delete/user/:id')
-  async deletePost(@Param('id') id: string): Promise<{ message: string }> {
+  async deletePost(@Param('id', ParseUUIDPipe) id: string): Promise<{ message: string }> {
     await this.usersService.deleteUser(id);
     return { message: `Usuário ${id} deletado com sucesso` };
+  }
+
+  @Get(':id/clientes')
+  async findClientesByUserId(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<Cliente[]> {
+    return this.usersService.findClientesByUserId(id);
   }
 }
