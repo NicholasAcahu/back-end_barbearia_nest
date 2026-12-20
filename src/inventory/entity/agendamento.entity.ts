@@ -27,6 +27,6 @@ export class Agendamento {
         createForeignKeyConstraints: true,
     })
     @JoinColumn({name: 'clientId'})
-    agendamentoId!: string;
+    cliente!: Cliente;
 
 }
