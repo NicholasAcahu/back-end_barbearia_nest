@@ -3,9 +3,11 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Users } from './user.entity';
+import { Agendamento } from './agendamento.entity';
 
 @Entity({ name: 'cliente' })
 export class Cliente {
@@ -26,4 +28,8 @@ export class Cliente {
 
   @Column({ name: 'documento', unique: true })
   documento!: string;
+
+  @OneToMany(() => Agendamento,(agendamento) => agendamento.clientId)
+  agendamento!: Agendamento[]
+
 }

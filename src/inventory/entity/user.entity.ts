@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import { Cliente } from './cliente.entity';
+import { Agendamento } from './agendamento.entity';
 
 @Entity({ name: 'users' })
 export class Users {
@@ -16,6 +17,9 @@ export class Users {
 
   @OneToMany(() => Cliente, (cliente) => cliente.barbeiro)
   cliente!: Cliente[];
+
+  @OneToMany(() => Agendamento, (agendamento) => agendamento.barbeiro)
+  agendamento!: Agendamento[];
 
   @Column({ name: 'name', nullable: false })
   name!: string;
