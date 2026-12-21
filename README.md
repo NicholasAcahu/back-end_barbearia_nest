@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./icon-barbearia.svg" alt="Ícone da Barbearia" width="160" />
+  <img src="./Icon barbearia.svg" alt="Ícone da Barbearia" width="160" />
 </p>
 
 <h1 align="center">Projeto Barbearia Online — Back-end</h1>
