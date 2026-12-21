@@ -1,30 +1,8 @@
-<p align="center">
-  <img src="./assets/icon-barbearia.svg" alt="Ícone da Barbearia" width="160" />
-</p>
-
-<h1 align="center">Projeto Barbearia Online — Back-end</h1>
+# Projeto Barbearia Online — Back-end
 
 > **Status:** Em andamento
 
 Sistema criado para ajudar barbeiros locais a organizarem seus agendamentos, clientes e faturamento.
-
----
-
-## Pré-requisitos
-
-- Node.js instalado
-- Docker instalado e em execução
-
----
-
-## Como rodar o projeto
-
-### 1. Instale as dependências
-
-Na raiz do projeto, execute:
-
-```bash
-npm install
 
 ---
 
