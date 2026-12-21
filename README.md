@@ -1,4 +1,8 @@
-# Projeto Barbearia Online — Back-end
+<p align="center">
+  <img src="./icon-barbearia.svg" alt="Ícone da Barbearia" width="160" />
+</p>
+
+<h1 align="center">Projeto Barbearia Online — Back-end</h1>
 
 > **Status:** Em andamento
 
