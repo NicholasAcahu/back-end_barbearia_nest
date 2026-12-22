@@ -9,6 +9,7 @@ import {
   userResponseSchema,
 } from '../dto/users.dto';
 import { Cliente } from '../entity/cliente.entity';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -61,7 +62,16 @@ export class UsersService {
 }
 
   async createUsers(user: CreateUserDTO): Promise<UserResponseDTO> {
-    const savedUser = await this.usersRepository.save(user);
+    const { password, ...rest } = user;
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    const newUser = this.usersRepository.create({
+      ...rest,
+      password: hashedPassword
+    })
+
+    const savedUser = await this.usersRepository.save(newUser);
     return this.toResponse(savedUser);
   }
 
