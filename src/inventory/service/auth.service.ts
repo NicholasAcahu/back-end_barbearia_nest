@@ -1,7 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UsersService } from './users.service';
 import * as bcrypt from 'bcrypt';
+import { UsersService } from './users.service';
+import { AuthResponseDTO } from '../dto/auth.dto';
 
 @Injectable()
 export class AuthService {
@@ -10,7 +11,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async signIn(email: string, pass: string) {
+  async signIn(email: string, pass: string): Promise<AuthResponseDTO> {
     const user = await this.usersService.findByEmail(email);
 
     const isMatch = await bcrypt.compare(pass, user?.password ?? '');
@@ -18,18 +19,16 @@ export class AuthService {
       throw new UnauthorizedException('Credenciais inválidas');
     }
 
-    const payload = { sub: user.id, username: user.email };
+    // Padronizado: 'sub' = ID do usuário, 'email' = e-mail
+    const payload = { sub: user.id, email: user.email };
+
+    const access_token = await this.jwtService.signAsync(payload, {
+      secret: process.env.KEY_CRIP,
+    });
 
     return {
-      access_token: await this.jwtService.signAsync(payload, {
-        secret: process.env.KEY_CRIP,
-      }),
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        tell: user.tell,
-      },
+      access_token,
+      user: this.usersService.toResponse(user), // ou o mesmo helper de saída
     };
   }
 }

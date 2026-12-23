@@ -21,7 +21,7 @@ export class UsersService {
     private readonly clienteRepository: Repository<Cliente>
   ) {}
 
-  private toResponse(user: Users): UserResponseDTO {
+  public toResponse(user: Users): UserResponseDTO {
     return userResponseSchema.parse({
       id: user.id,
       name: user.name,
