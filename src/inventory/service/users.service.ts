@@ -30,6 +30,12 @@ export class UsersService {
     });
   }
 
+  async findByEmail(email: string) {
+    return this.usersRepository.findOne({
+      where: { email }
+    });
+  }
+
   async findAllUsers(): Promise<UserResponseDTO[]> {
     const users = await this.usersRepository.find();
     return users.map((user) => this.toResponse(user));

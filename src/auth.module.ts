@@ -6,10 +6,30 @@ import { Users } from './inventory/entity/user.entity';
 import { Cliente } from './inventory/entity/cliente.entity';
 import { ClienteController } from './inventory/controller/cliente.controller';
 import { ClienteService } from './inventory/service/cliente.service';
+import { JwtModule } from '@nestjs/jwt';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { JwtStrategy } from "./inventory/jwt/jwt.strategy"
+import { AuthController } from './inventory/controller/auth.controller';
+import { AuthService } from './inventory/service/auth.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Users, Cliente])],
-  controllers: [UsersController, ClienteController],
-  providers: [UsersService, ClienteService],
+  imports: [
+    JwtModule.register({
+      global: true,
+      secret: process.env.KEY_CRIP,
+      signOptions: { expiresIn: '1d' },
+    }),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (config: ConfigService) => ({
+        secret: config.get<string>("KEY_CRIP"),
+        signOptions: {expiresIn: '1d'},
+      }),
+    }),
+    TypeOrmModule.forFeature([Users, Cliente]),
+  ],
+  controllers: [UsersController, ClienteController, AuthController],
+  providers: [UsersService, ClienteService, AuthService, JwtStrategy],
 })
 export class AuthModule {}
