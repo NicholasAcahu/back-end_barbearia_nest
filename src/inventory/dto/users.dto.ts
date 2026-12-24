@@ -3,9 +3,9 @@ import { createZodDto } from 'nestjs-zod';
 import * as z from 'zod';
 
 export const userSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   name: z.string().min(2, { message: 'Nome deve ter pelo menos 2 caracteres' }),
-  email: z.string().email({ message: 'E-mail inválido' }),
+  email: z.email({ message: 'E-mail inválido' }),
   password: z.string().refine(
     (val) => {
       const regexSenhaForte =
@@ -18,12 +18,13 @@ export const userSchema = z.object({
         'A Senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, numeros e pelo menos 1 caractere especial',
     },
   ),
-  tell: z
+  phone: z
     .string()
     .length(11, { message: 'Telefone deve ter 11 dígitos' })
     .refine((val) => isPhone(val), {
       message: 'Digite um número de celular válido',
     }),
+    role: z.literal(["ADMIN", "CLIENT", "BARBER"])
 });
 
 export const createUserSchema = userSchema.omit({ id: true });

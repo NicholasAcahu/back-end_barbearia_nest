@@ -31,8 +31,11 @@ export class Users {
   @Column({ name: 'password', nullable: false })
   password!: string;
 
-  @Column({ name: 'tell', nullable: false })
-  tell!: string;
+  @Column({ name: 'phone', nullable: false })
+  phone!: string;
+
+  @Column({ name: "role", nullable: false})
+  role!: string;
 
   @CreateDateColumn({ name: 'createdAt' })
   createdAt!: string;
