@@ -1,4 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Get,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Cliente } from '../entity/cliente.entity';
 import { Repository } from 'typeorm';
@@ -8,6 +14,7 @@ import {
   CreateClienteDTO,
   UpdateClienteDTO,
 } from '../dto/cliente.dto';
+import { UserResponseDTO, userResponseSchema } from '../dto/users.dto';
 
 @Injectable()
 export class ClienteService {
@@ -18,6 +25,16 @@ export class ClienteService {
     @InjectRepository(Users)
     private readonly userRepository: Repository<Users>,
   ) {}
+
+  public toResponse(user: Users): UserResponseDTO {
+      return userResponseSchema.parse({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+      });
+    }
 
   async findAllClientes(): Promise<Cliente[]> {
     const clientes = await this.clienteRepository.find();
@@ -37,8 +54,17 @@ export class ClienteService {
     });
     if (!barbeiro) throw new NotFoundException('Usuario não encontrado');
 
+    const role = await this.userRepository.findOne({
+      where: { id: cliente.barbeiroId },
+      select: ['id', 'role'],
+    });
+
+    if (!role || role.role !== 'ADMIN') {
+      throw new ForbiddenException('Acesso restrito a administradores');
+    }
+
     const createCliente = await this.clienteRepository.create({
-      barbeiro: barbeiro,
+      barbeiro: this.toResponse(barbeiro),
       nome: cliente.nome,
       documento: cliente.documento,
     });

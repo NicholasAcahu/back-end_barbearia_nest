@@ -18,7 +18,7 @@ export class UsersService {
     private readonly usersRepository: Repository<Users>,
 
     @InjectRepository(Cliente)
-    private readonly clienteRepository: Repository<Cliente>
+    private readonly clienteRepository: Repository<Cliente>,
   ) {}
 
   public toResponse(user: Users): UserResponseDTO {
@@ -27,13 +27,13 @@ export class UsersService {
       name: user.name,
       email: user.email,
       phone: user.phone,
-      role: user.role
+      role: user.role,
     });
   }
 
   async findByEmail(email: string) {
     return this.usersRepository.findOne({
-      where: { email }
+      where: { email },
     });
   }
 
@@ -50,23 +50,23 @@ export class UsersService {
     return this.toResponse(user);
   }
 
-   async findClientesByUserId(id: string): Promise<Cliente[]> {
-  const userExists = await this.usersRepository.exists({ where: { id } });
-  if (!userExists) {
-    throw new NotFoundException('Usuário não encontrado');
+  async findClientesByUserId(id: string): Promise<Cliente[]> {
+    const userExists = await this.usersRepository.exists({ where: { id } });
+    if (!userExists) {
+      throw new NotFoundException('Usuário não encontrado');
+    }
+
+    const clientes = await this.clienteRepository.find({
+      where: { barbeiroId: id },
+      order: { nome: 'ASC' },
+    });
+
+    if (clientes.length === 0) {
+      throw new NotFoundException('Não há clientes cadastrados nesse ID');
+    }
+
+    return clientes;
   }
-
-  const clientes = await this.clienteRepository.find({
-    where: { barbeiroId: id },
-    order: { nome: 'ASC' },
-  });
-
-  if (clientes.length === 0) {
-    throw new NotFoundException('Não há clientes cadastrados nesse ID');
-  }
-
-  return clientes;
-}
 
   async createUsers(user: CreateUserDTO): Promise<UserResponseDTO> {
     const { password, ...rest } = user;
@@ -75,8 +75,8 @@ export class UsersService {
 
     const newUser = this.usersRepository.create({
       ...rest,
-      password: hashedPassword
-    })
+      password: hashedPassword,
+    });
 
     const savedUser = await this.usersRepository.save(newUser);
     return this.toResponse(savedUser);
@@ -97,6 +97,4 @@ export class UsersService {
     if (!user) throw new NotFoundException('Usuário não encontrado');
     await this.usersRepository.delete(id);
   }
-
- 
 }

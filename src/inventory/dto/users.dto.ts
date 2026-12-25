@@ -24,7 +24,7 @@ export const userSchema = z.object({
     .refine((val) => isPhone(val), {
       message: 'Digite um número de celular válido',
     }),
-    role: z.literal(["ADMIN", "CLIENT", "BARBER"])
+    role: z.enum(["ADMIN", "CLIENT", "BARBER"])
 });
 
 export const createUserSchema = userSchema.omit({ id: true });
