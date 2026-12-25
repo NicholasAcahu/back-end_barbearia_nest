@@ -31,5 +31,6 @@ import { AuthService } from './inventory/service/auth.service';
   ],
   controllers: [UsersController, ClienteController, AuthController],
   providers: [UsersService, ClienteService, AuthService, JwtStrategy],
+  exports: [UsersService]
 })
 export class AuthModule {}
