@@ -3,7 +3,7 @@ import * as z from 'zod';
 import { userResponseSchema } from './users.dto';
 
 export const loginSchema = z.object({
-  email: z.string().email({ message: 'E-mail inválido' }),
+  email: z.email({ message: 'E-mail inválido' }),
   password: z.string().min(1, { message: 'Senha é obrigatória' }),
 });
 

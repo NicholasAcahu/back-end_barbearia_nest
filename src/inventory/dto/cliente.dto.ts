@@ -1,9 +1,10 @@
 import { isCPF } from 'brazilian-values';
 import { createZodDto } from 'nestjs-zod';
 import * as z from 'zod';
+
 export const clienteSchema = z.object({
-  id: z.string().uuid(),
-  barbeiroId: z.string().uuid(),
+  id: z.uuid(),
+  barbeiroId: z.uuid(),
   nome: z
     .string()
     .min(2, { message: 'Nome deve conter pelo menos 2 caracteres' }),
