@@ -9,6 +9,7 @@ import {
 import { Exclude } from 'class-transformer';
 import { Cliente } from './cliente.entity';
 import { Agendamento } from './agendamento.entity';
+import { Barbearia } from './barbearia.entity';
 
 @Entity({ name: 'users' })
 export class Users {
@@ -20,6 +21,9 @@ export class Users {
 
   @OneToMany(() => Agendamento, (agendamento) => agendamento.barbeiro)
   agendamento!: Agendamento[];
+
+  @OneToMany(() => Barbearia, (barbearia) => barbearia.user)
+  barbearia!: Barbearia[];
 
   @Column({ name: 'name', nullable: false })
   name!: string;
