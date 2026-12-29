@@ -11,6 +11,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtStrategy } from "./inventory/jwt/jwt.strategy"
 import { AuthController } from './inventory/controller/auth.controller';
 import { AuthService } from './inventory/service/auth.service';
+import { BarbeariaController } from './inventory/controller/barbearia.controller';
+import { BarbeariaService } from './inventory/service/barbearia.service';
+import { Barbearia } from './inventory/entity/barbearia.entity';
 
 @Module({
   imports: [
@@ -27,10 +30,10 @@ import { AuthService } from './inventory/service/auth.service';
         signOptions: {expiresIn: '1d'},
       }),
     }),
-    TypeOrmModule.forFeature([Users, Cliente]),
+    TypeOrmModule.forFeature([Users, Cliente, Barbearia]),
   ],
-  controllers: [UsersController, ClienteController, AuthController],
-  providers: [UsersService, ClienteService, AuthService, JwtStrategy],
+  controllers: [UsersController, ClienteController, AuthController, BarbeariaController],
+  providers: [UsersService, ClienteService, AuthService, BarbeariaService, JwtStrategy],
   exports: [UsersService]
 })
 export class AuthModule {}
