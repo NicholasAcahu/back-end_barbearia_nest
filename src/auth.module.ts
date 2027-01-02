@@ -14,6 +14,9 @@ import { AuthService } from './inventory/service/auth.service';
 import { BarbeariaController } from './inventory/controller/barbearia.controller';
 import { BarbeariaService } from './inventory/service/barbearia.service';
 import { Barbearia } from './inventory/entity/barbearia.entity';
+import { AgendamentoController } from './inventory/controller/agendamento.controller';
+import { Agendamento } from './inventory/entity/agendamento.entity';
+import { AgendamentoService } from './inventory/service/agendamento.service';
 
 @Module({
   imports: [
@@ -30,10 +33,10 @@ import { Barbearia } from './inventory/entity/barbearia.entity';
         signOptions: {expiresIn: '1d'},
       }),
     }),
-    TypeOrmModule.forFeature([Users, Cliente, Barbearia]),
+    TypeOrmModule.forFeature([Users, Cliente, Barbearia, Agendamento]),
   ],
-  controllers: [UsersController, ClienteController, AuthController, BarbeariaController],
-  providers: [UsersService, ClienteService, AuthService, BarbeariaService, JwtStrategy],
+  controllers: [UsersController, ClienteController, AuthController, BarbeariaController, AgendamentoController],
+  providers: [UsersService, ClienteService, AuthService, BarbeariaService, AgendamentoService, JwtStrategy],
   exports: [UsersService]
 })
 export class AuthModule {}

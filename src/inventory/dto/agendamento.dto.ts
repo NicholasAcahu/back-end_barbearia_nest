@@ -15,9 +15,10 @@ const dataAgendadaSchema = z.iso.datetime().refine(
 );
 
 export const agendamentoSchema = z.object({
-  id: z.string().uuid(),
-  barbeiroId: z.string().uuid(),
-  clienteId: z.string().uuid(),
+  id: z.uuid(),
+  barbeiroId: z.uuid(),
+  clienteId: z.uuid(),
+  barbeariaId: z.uuid(),
   dataAgendada: dataAgendadaSchema,
 });
 
